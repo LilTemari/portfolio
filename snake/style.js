@@ -1,6 +1,20 @@
 const canvas = document.querySelector("#game");
 const ctx = canvas.getContext("2d");
+const button = document.querySelector("#place-food");
+
 const grid = 20;
+const food = { x: 0, y: 0 };
+
+function randomGridCoordinate(size) {
+  const numberOfCells = size / grid;
+  return Math.floor(Math.random() * numberOfCells) * grid;
+}
+
+function placeFood() {
+  food.x = randomGridCoordinate(canvas.width);
+  food.y = randomGridCoordinate(canvas.height);
+  draw();
+}
 
 const snake = { x: 200, y: 200};
 
@@ -17,7 +31,13 @@ function draw() {
 
   ctx.fillStyle = "#22C55E";
   ctx.fillRect (snake.x, snake.y, grid, grid);
+
+  ctx.fillStyle = "#EF4444";
+  ctx.fillRect (food.x, food.y, grid, grid);
 }
+
+button.addEventListener("click", placeFood)'
+placeFood();
 
 document.addEventListener("keydown", (event) => {
   const move = moves[event.key];
