@@ -1,4 +1,4 @@
-<!doctype>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8>
@@ -8,6 +8,24 @@
   <body>
     <p>Score: <span id="score">0</span></p>
     <canvas id="game" width="400" height="400"></canvas>
+
+    <script>
+      const canvas = document.querySelector("#game");
+      const ctx = canvas.getContext("2d");
+      const scoreElement = document.querySelector("#score");
+      const grid = 20;
+
+      let snake = [
+        { x: 200, y: 200 },
+        { x: 180, y: 200 },
+        { x: 160, y: 200 },
+      ];
+
+      let direction = { x: grid, y: 0 };
+      let nextDirection = direction;
+      let score = 0;
+      let food = placeFood();
+    </script>
     <button id="place-food">Place New Food</button>
   </body>
 </html>
