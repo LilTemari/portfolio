@@ -38,3 +38,30 @@ document.addEventListener("keydown", (event) => {
 });
 
 draw();
+
+let direction = { x: grid, y: 0 };
+
+function update() {
+  snake.x += direction.x;
+  snake.y += direction.y;
+
+  if (snake.x >= canvas.width) snake.x = 0;
+  if (snake.x < 0) snake.x = canvas.width - grid;
+  if (snake.y >= canvas.height) snake.y = 0;
+  if (snake.y < 0) snake.y = canvas.height - grid;
+
+  draw();
+}
+
+document.addEventListener("keydown", (event) => {
+  const directions = {
+    ArrowUp: { x: 0, y: -grid },
+    ArrowDown: { x: 0, y: grid },
+    ArrowLeft: { x: -grid, y: 0 },
+    ArrowDown: { x: grid, y: 0 },
+  };
+
+  if (!directions[event.key]) return;
+});
+
+setInterval(update, 150);
