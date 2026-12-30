@@ -112,7 +112,7 @@ document.addEventListener("keydown", (event) => {
     ArrowUp: { x: 0, y: -grid },
     ArrowDown: { x: 0, y: grid },
     ArrowLeft: { x: -grid, y: 0 },
-    ArrowDown: { x: grid, y: 0 },
+    ArrowRight: { x: grid, y: 0 },
   };
 
   if (!directions[event.key]) return;
