@@ -52,24 +52,6 @@ function draw() {
 button.addEventListener("click", placeFood)
 placeFood();
 
-document.addEventListener("keydown", (event) => {
-  const move = moves[event.key];
-  if (!move) return;
-
-  event.preventDefault();
-
-  snake.x = Math.max(
-    0,
-    Math.min(canvas.width - grid, snake.x + move[0])
-  );
-
-  snake.y = Math.max(
-    0,
-    Math.min(canvas.height - grid, snake.y + move[1])
-  );
-  draw();
-});
-
 draw();
 
 let direction = { x: grid, y: 0 };
