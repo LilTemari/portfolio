@@ -2,7 +2,16 @@ const canvas = document.querySelector("#game");
 const ctx = canvas.getContext("2d");
 const button = document.querySelector("#place-food");
 
+const scoreElement = document.querySelector("#score");
+let score = 0;
+
 const grid = 20;
+const snakeBody = [
+  { x: 200, y: 200},
+  { x: 180, y: 200},
+  { x: 160, y: 200},
+];
+
 const food = { x: 0, y: 0 };
 
 function randomGridCoordinate(size) {
@@ -15,6 +24,7 @@ function placeFood() {
   food.y = randomGridCoordinate(canvas.height);
   draw();
 }
+
 
 const snake = { x: 200, y: 200};
 
@@ -30,7 +40,10 @@ function draw() {
   ctx.fillRect (0, 0, canvas.width, canvas.height);
 
   ctx.fillStyle = "#22C55E";
-  ctx.fillRect (snake.x, snake.y, grid, grid);
+  
+  snakeBody.forEach((segment) => {
+    ctx.fillRect(segment.x, segment.y, grid, grid);
+  });
 
   ctx.fillStyle = "#EF4444";
   ctx.fillRect (food.x, food.y, grid, grid);
@@ -62,6 +75,27 @@ draw();
 let direction = { x: grid, y: 0 };
 
 function update() {
+  const currentHead = snakeBody[0];
+
+  const newHead = {
+    x: currentHead.x + direction.x,
+    y: currentHead.y + direction.y,
+  };
+
+   const collectedFood =
+    newHead.x === food.x &&
+    newHead.y === food.y;
+  
+  snakeBody.unshift(newHead);
+
+  if (collectedFood) {
+    score += 1;
+    scoreElement.textContent = score;
+    placeFood();
+  } else {
+    snakeBody.pop();
+  };
+
   snake.x += direction.x;
   snake.y += direction.y;
 
