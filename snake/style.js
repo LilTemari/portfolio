@@ -49,7 +49,7 @@ function draw() {
   ctx.fillRect (food.x, food.y, grid, grid);
 }
 
-button.addEventListener("click", placeFood)'
+button.addEventListener("click", placeFood)
 placeFood();
 
 document.addEventListener("keydown", (event) => {
