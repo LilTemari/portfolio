@@ -64,6 +64,9 @@ function update() {
     y: currentHead.y + direction.y,
   };
 
+  newHead.x = (newHead.x + canvas.width) % canvas.width;
+  newHead.y = (newHead.y + canvas.height) % canvas.height;
+
    const collectedFood =
     newHead.x === food.x &&
     newHead.y === food.y;
@@ -78,8 +81,6 @@ function update() {
     snakeBody.pop();
   };
 
-  snake.x += direction.x;
-  snake.y += direction.y;
 
   if (snake.x >= canvas.width) snake.x = 0;
   if (snake.x < 0) snake.x = canvas.width - grid;
@@ -98,6 +99,8 @@ document.addEventListener("keydown", (event) => {
   };
 
   if (!directions[event.key]) return;
+  event.preventDefault();
+  direction = directions[event.key];
 });
 
 setInterval(update, 150);
